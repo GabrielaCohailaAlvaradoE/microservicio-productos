@@ -1,0 +1,84 @@
+MICROSERVICIO PRODUCTOS - GABRIELA COHAILA ALVARADO
+
+Crear la base de datos manualmente ----------------
+
+CREATE DATABASE db_productos
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_unicode_ci;
+
+-- Verificar:
+SHOW DATABASES;
+
+Nota: Spring Boot con JPA la creará la tabla automaticamente al iniciar porque el proyecto tiene:
+• spring.jpa.hibernate.ddl-auto=update
+
+Verificar arranque --------------------------------
+En la consola debe aparecer algo como: (Esto al darle Run)
+Started MicroservicioProductosApplication (Al final de la linea)
+
+Endpoints disponibles -----------------------------
+GET    http://localhost:8080/api/productos
+GET    http://localhost:8080/api/productos/{id}
+POST   http://localhost:8080/api/productos
+PUT    http://localhost:8080/api/productos/{id}
+DELETE http://localhost:8080/api/productos/{id}
+GET    http://localhost:8080/api/productos/buscar?nombre=x
+PATCH  http://localhost:8080/api/productos/{id}/descuento
+GET    http://localhost:8080/api/productos?page=0&size=5&sort=precio,asc
+
+JSON para crear producto en Postman ---------------
+Metodo: POST
+URL: http://localhost:8080/api/productos
+Headers: Content-Type: application/json
+
+{
+  "nombre": "Laptop Dell Inspiron 15",
+  "descripcion": "Intel Core i5, 8GB RAM, 512GB SSD",
+  "precio": 2350.00,
+  "stock": 10
+}
+
+Respuesta esperada: HTTP 201 Created + JSON con id asignado.
+
+JSON para actualizar producto completo -------------
+Metodo: PUT
+URL: http://localhost:8080/api/productos/1
+Headers: Content-Type: application/json
+
+{
+  "nombre": "Laptop Dell Inspiron 15 Actualizada",
+  "descripcion": "Intel Core i5, 16GB RAM, 512GB SSD",
+  "precio": 2500.00,
+  "stock": 8,
+  "activo": true
+}
+
+JSON para aplicar descuento ------------------------
+Metodo: PATCH
+URL: http://localhost:8080/api/productos/1/descuento
+Headers: Content-Type: application/json
+
+{
+  "porcentaje": 10
+}
+
+Pruebas en Postman --------------------------------
+- POST /api/productos - para crear un producto.
+- GET /api/productos - para listar productos.
+- PUT /api/productos/{id} - para actualizar un producto.
+- GET /api/productos/buscar?nombre=Laptop - para buscar por nombre.
+
+Verificar creación --------------------------------
+Despues de crear productos desde Postman, revisar en phpMyAdmin.
+
+USE db_productos;
+SELECT * FROM productos;
+SELECT * FROM categorias;
+
+Generar JAR ejecutable local ----------------------
+Desde la terminal dentro del proyecto:
+
+mvn clean package
+java -jar target/microservicio-productos-0.0.1-SNAPSHOT.jar
+
+Esto cumple el despliegue local mediante JAR ejecutable.

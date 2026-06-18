@@ -1,0 +1,8 @@
+com\ejemplo\productos\controller\ProductoController.class
+com\ejemplo\productos\repository\ProductoRepository.class
+com\ejemplo\productos\MicroservicioProductosApplication.class
+com\ejemplo\productos\model\Producto.class
+com\ejemplo\productos\model\Categoria.class
+com\ejemplo\productos\service\ProductoService.class
+com\ejemplo\productos\exception\ProductoNoEncontradoException.class
+com\ejemplo\productos\exception\GlobalExceptionHandler.class
